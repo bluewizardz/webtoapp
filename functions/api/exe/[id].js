@@ -1,5 +1,5 @@
 import {
-  isBuildId, json, githubHeaders, REPO_API, findReleaseByTag, findArtifact, findRunByBuildId
+  isBuildId, json, githubHeaders, REPO_API, findArtifact, findRunByBuildId
 } from '../_lib.js';
 
 export async function onRequestGet(context) {
@@ -15,13 +15,8 @@ export async function onRequestGet(context) {
 
   try {
     const headers = githubHeaders(env.GITHUB_PAT);
-    const tag = `build-${buildId}`;
 
-    // A draft release for this tag means the asset is ready to download.
-    const release = await findReleaseByTag(REPO_API, tag, headers);
-    if (release) return json({ status: 'completed' });
-
-    // Otherwise correlate the exact workflow run by its run-name.
+    // Correlate the exact workflow run by its run-name.
     const run = await findRunByBuildId(REPO_API, 'build-exe.yml', buildId, headers);
     if (run) {
       if (run.status === 'completed') {

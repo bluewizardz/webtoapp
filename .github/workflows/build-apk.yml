@@ -182,19 +182,3 @@ jobs:
           name: build-${{ inputs.buildId }}
           path: builds-cli/${{ inputs.buildId }}/*.apk
           if-no-files-found: error
-
-      # Publish the APK to a DRAFT release so the browser can download it
-      # straight from GitHub's CDN instead of proxying through Cloudflare.
-      - name: Publish APK as Draft Release Asset
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          INPUT_BUILD_ID: ${{ inputs.buildId }}
-          INPUT_SITE_URL: ${{ inputs.siteUrl }}
-        run: |
-          TAG="build-$INPUT_BUILD_ID"
-          gh release create "$TAG" "builds-cli/$INPUT_BUILD_ID"/*.apk \
-            --repo "${{ github.repository }}" \
-            --title "Android build $TAG" \
-            --notes "Automated Android APK for $INPUT_SITE_URL" \
-            --draft

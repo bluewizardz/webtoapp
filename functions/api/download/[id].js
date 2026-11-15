@@ -1,6 +1,6 @@
 import { Unzip, UnzipInflate } from 'fflate';
 import {
-  isBuildId, githubHeaders, REPO_API, findReleaseByTag, findArtifact, sanitizeDisposition
+  isBuildId, githubHeaders, REPO_API, findArtifact, sanitizeDisposition
 } from '../_lib.js';
 
 const MAX_ARTIFACT_BYTES = 80 * 1024 * 1024; // Pages Functions are memory-limited
@@ -22,63 +22,11 @@ export async function onRequestGet(context) {
   try {
     const headers = githubHeaders(env.GITHUB_PAT);
 
-    // Preferred path: redirect to the signed URL of the draft release asset.
-    const release = await findReleaseByTag(REPO_API, `build-${buildId}`, headers);
-    if (release) {
-      const assets = Array.isArray(release.assets) ? release.assets : [];
-      const asset = assets.find((item) => item.name && item.name.toLowerCase().endsWith('.apk'));
-      if (asset) {
-        const response = await assetResponse(asset, headers);
-        if (response) return response;
-      }
-    }
-
-    // Fallback: extract the .apk from the Actions artifact ZIP.
+    // Extract the .apk from the Actions artifact ZIP.
     return artifactDownload(REPO_API, buildId, headers);
   } catch {
     return textError('Download is temporarily unavailable', 502);
   }
-}
-
-async function assetResponse(asset, headers) {
-  const assetHeaders = { ...headers, 'Accept': 'application/octet-stream' };
-  const filename = sanitizeDisposition(asset.name);
-
-  const manual = await fetch(asset.url, { headers: assetHeaders, redirect: 'manual' });
-  const location = manual.headers.get('Location') || manual.headers.get('location');
-  if (location) {
-    return new Response(null, {
-      status: 302,
-      headers: {
-        'Location': location,
-        'Content-Disposition': `attachment; filename="${filename}"`,
-        'Cache-Control': 'no-store',
-        'Access-Control-Allow-Origin': '*',
-        'X-Download-Path': 'release-asset'
-      }
-    });
-  }
-
-  if (manual.ok && manual.body) return streamAsset(manual, filename, 'application/vnd.android.package-archive');
-
-  const followed = await fetch(asset.url, { headers: assetHeaders });
-  if (followed.ok && followed.body) return streamAsset(followed, filename, 'application/vnd.android.package-archive');
-
-  return null;
-}
-
-function streamAsset(response, filename, contentType) {
-  const headers = {
-    'Content-Type': contentType,
-    'Content-Disposition': `attachment; filename="${filename}"`,
-    'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
-    'Access-Control-Allow-Origin': '*',
-    'X-Download-Path': 'release-asset'
-  };
-  const length = response.headers.get('Content-Length');
-  if (length) headers['Content-Length'] = length;
-  return new Response(response.body, { status: 200, headers });
 }
 
 // Streams the .apk entry out of a GitHub Actions artifact ZIP without

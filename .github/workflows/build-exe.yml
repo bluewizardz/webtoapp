@@ -195,21 +195,3 @@ jobs:
           name: build-${{ inputs.buildId }}
           path: builds-cli/${{ inputs.buildId }}/*.exe
           if-no-files-found: error
-
-      # The installer is stored on a DRAFT release: it gives us a direct CDN
-      # download (via a signed asset URL) without cluttering the public
-      # Releases section. The Cloudflare function resolves the draft with the
-      # GITHUB_PAT (which needs Contents access) and redirects the browser.
-      - name: Publish Installer as Draft Release Asset
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          INPUT_BUILD_ID: ${{ inputs.buildId }}
-          INPUT_SITE_URL: ${{ inputs.siteUrl }}
-        run: |
-          TAG="build-$INPUT_BUILD_ID"
-          gh release create "$TAG" "builds-cli/$INPUT_BUILD_ID"/*.exe \
-            --repo "${{ github.repository }}" \
-            --title "Windows build $TAG" \
-            --notes "Automated Windows EXE for $INPUT_SITE_URL" \
-            --draft

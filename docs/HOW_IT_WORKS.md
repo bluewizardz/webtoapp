@@ -53,9 +53,9 @@ sequenceDiagram
     Pages-->>Browser: Download response/redirect
 ```
 
-The Cloudflare Functions are in `functions/api/`. Android dispatches `.github/workflows/build-apk.yml`; Windows dispatches `build-exe.yml`. Both workflows run their CLI entry point on a hosted runner and upload an artifact named `build-{buildId}`. The Windows workflow also publishes the EXE as a draft GitHub release asset; its download function prefers a signed asset redirect and can fall back to the Actions artifact.
+The Cloudflare Functions are in `functions/api/`. Android dispatches `.github/workflows/build-apk.yml`; Windows dispatches `build-exe.yml`. Both workflows run their CLI entry point on a hosted runner and upload an artifact named `build-{buildId}`. Downloads are served from the Actions artifact ZIP, so no release assets are created and nothing appears in the public Releases section.
 
-The Android Pages status function checks for the matching artifact, then uses recent Android workflow runs as a fallback. That fallback is not associated with a specific build ID, so concurrent builds or a failed run can make status ambiguous or leave a request pending. The Windows function uses a build-tagged draft release when visible and checks the build-specific artifact on successful workflow completion.
+The Android Pages status function checks for the matching artifact, then uses recent Android workflow runs as a fallback. That fallback is not associated with a specific build ID, so concurrent builds or a failed run can make status ambiguous or leave a request pending. The Windows function checks the build-specific artifact on successful workflow completion. Downloads are served from the Actions artifact ZIP, so no release assets are created and nothing appears in the public Releases section.
 
 The Pages build functions require `GITHUB_PAT` and currently target the `bluewizardz/webtoapp` repository on `main`. The deployment workflow requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `PUBLIC_BACKEND_URL` can configure the frontend API base at build time; otherwise, frontend requests use the current origin. See [SETUP.md](SETUP.md) for deployment configuration.
 

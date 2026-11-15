@@ -41,7 +41,7 @@ The repository's `.github/workflows/deploy.yml` builds Astro and deploys `dist/`
 Configure these GitHub Actions secrets for deployment:
 
 - `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for Wrangler deployment.
-- `GITHUB_PAT` as a Cloudflare Pages Function secret, with access to the configured build repository and permission to dispatch workflows and read artifacts. Windows draft release lookup/download also relies on appropriate repository contents access.
+- `GITHUB_PAT` as a Cloudflare Pages Function secret, with access to the configured build repository and permission to dispatch workflows and read artifacts.
 - `PUBLIC_BACKEND_URL` is passed to the Astro build as the frontend API base. If unset, the browser scripts use the current site origin.
 
 The current Pages flow is same-origin, so it does not need a separate API host. If `PUBLIC_BACKEND_URL` points to another origin, that origin must also be allowed by the browser security policy in `public/_headers`, and the external API must allow the site origin through CORS.

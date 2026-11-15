@@ -58,9 +58,9 @@ Pages Functions use `GITHUB_PAT` to access the repository configured in their so
 | `GET /api/build/:id` | Poll Android workflow/artifact state |
 | `GET /api/download/:id` | Retrieve APK from the matching Actions artifact |
 | `GET /api/exe/:id` | Poll Windows release/artifact state |
-| `GET /api/exe/download/:id` | Redirect to a Windows draft-release asset or extract its Actions artifact |
+| `GET /api/exe/download/:id` | Extracts its Actions artifact or redirects from a manually‑created release asset |
 
-Cloudflare build requests are not subject to the Express in-memory rate limiter. Build status and artifact state are obtained from GitHub Actions rather than stored by the Pages function. The Windows release path creates draft releases so installers do not appear in the public release listing.
+Cloudflare build requests are not subject to the Express in-memory rate limiter. Build status and artifact state are obtained from GitHub Actions rather than stored by the Pages function. Downloads are served from the Actions artifact ZIP, so installers do not appear in the public release listing.
 
 ## Builder behavior and outputs
 
