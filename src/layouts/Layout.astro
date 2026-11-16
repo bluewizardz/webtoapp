@@ -13,7 +13,7 @@ interface Props {
 const {
   title,
   description,
-  canonicalUrl = `https://sitetoapp.dev${Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '')}`,
+  canonicalUrl = `https://websitetoapp.pages.dev${Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '')}`,
   bodyClass = 'landing-page',
   structuredData
 } = Astro.props;
@@ -30,20 +30,20 @@ const isPrivacy = Astro.url.pathname.startsWith('/privacy');
 
 // Site-wide entity graph (Organization + WebSite + SoftwareApplication).
 // Page-specific structured data (e.g. FAQPage) is merged in alongside it.
-const ORG_ID = "https://sitetoapp.dev/#org";
+const ORG_ID = "https://websitetoapp.pages.dev/#org";
 const siteGraph = [
   {
     "@type": "Organization",
     "@id": ORG_ID,
     "name": "SiteToApp",
-    "url": "https://sitetoapp.dev/",
-    "logo": "https://sitetoapp.dev/favicon.png",
+    "url": "https://websitetoapp.pages.dev/",
+    "logo": "https://websitetoapp.pages.dev/favicon.png",
     "description": "Free, open-source website-to-app converter. Build native Android (APK) and Windows (EXE) wrapper apps from any website URL — no coding, no login, no fees."
   },
   {
     "@type": "WebSite",
-    "@id": "https://sitetoapp.dev/#website",
-    "url": "https://sitetoapp.dev/",
+    "@id": "https://websitetoapp.pages.dev/#website",
+    "url": "https://websitetoapp.pages.dev/",
     "name": "SiteToApp",
     "publisher": { "@id": ORG_ID },
     "inLanguage": "en"
@@ -51,9 +51,9 @@ const siteGraph = [
   {
     "@type": "SoftwareApplication",
     "name": "SiteToApp",
-    "url": "https://sitetoapp.dev/",
-    "logo": "https://sitetoapp.dev/favicon.png",
-    "image": "https://sitetoapp.dev/og-image.jpg",
+    "url": "https://websitetoapp.pages.dev/",
+    "logo": "https://websitetoapp.pages.dev/favicon.png",
+    "image": "https://websitetoapp.pages.dev/og-image.jpg",
     "operatingSystem": "Android, Windows",
     "applicationCategory": "DeveloperApplication",
     "offers": {
@@ -91,6 +91,9 @@ const pathname = Astro.url.pathname;
 
       gtag('config', 'G-WSVWHBRKEF');
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8090595986048136"
+         crossorigin="anonymous"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" as="image" href="/brand-banner.webp" fetchpriority="high" type="image/webp" />
@@ -114,7 +117,7 @@ const pathname = Astro.url.pathname;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="SiteToApp" />
-    <meta property="og:image" content="https://sitetoapp.dev/og-image.jpg" />
+    <meta property="og:image" content="https://websitetoapp.pages.dev/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -126,7 +129,7 @@ const pathname = Astro.url.pathname;
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://sitetoapp.dev/og-image.jpg" />
+    <meta name="twitter:image" content="https://websitetoapp.pages.dev/og-image.jpg" />
     <meta name="twitter:image:alt" content="SiteToApp — website to app" />
 
     <!-- Schema.org JSON-LD Structured Data -->

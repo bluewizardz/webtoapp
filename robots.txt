@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /builds/
 
-Sitemap: https://sitetoapp.dev/sitemap.xml
+Sitemap: https://websitetoapp.pages.dev/sitemap.xml

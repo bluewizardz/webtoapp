@@ -49,10 +49,10 @@ const guidesSchema = {
     {
       "@type": "CollectionPage",
       "name": "SiteToApp Guides",
-      "url": "https://sitetoapp.dev/guides",
+      "url": "https://websitetoapp.pages.dev/guides",
       "description": pageDescription,
       "inLanguage": "en",
-      "isPartOf": { "@id": "https://sitetoapp.dev/#website" },
+      "isPartOf": { "@id": "https://websitetoapp.pages.dev/#website" },
       "about": { "@type": "Thing", "name": "Website to app tutorials" },
       "mainEntity": {
         "@type": "ItemList",
@@ -61,13 +61,13 @@ const guidesSchema = {
           "@type": "ListItem",
           "position": index + 1,
           "name": guide.title,
-          "url": `https://sitetoapp.dev${guide.url}`
+          "url": `https://websitetoapp.pages.dev${guide.url}`
         }))
       },
       "hasPart": guides.map((guide) => ({
         "@type": "Article",
         "name": guide.title,
-        "url": `https://sitetoapp.dev${guide.url}`
+        "url": `https://websitetoapp.pages.dev${guide.url}`
       }))
     },
   ]
